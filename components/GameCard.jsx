@@ -1,13 +1,21 @@
 import { useEffect, useRef } from "react";
 import { Animated, Image, StyleSheet, Text, View } from "react-native";
+import { Genre } from "./Genre";
 
 export function GameCard({ game }) {
   return (
-    <View key={game.id} className="bg-indigo-700">
+    <View
+      key={game.id}
+      className="flex-row bg-gray-500/50 p-4 rounded-xl gap-4 mb-10"
+    >
       <Image source={{ uri: game.thumbnail }} style={styles.image} />
-      <Text style={styles.title}>{game.title}</Text>
-      <Text style={styles.platform}>{game.platform}</Text>
-      <Text style={styles.description}>{game.short_description}</Text>
+      <View className="max-w-[200px]">
+        <Text style={styles.title}>{game.title}</Text>
+        <Genre genre={game.genre} />
+        <Text className="text-sm text-justify" style={styles.description}>
+          {game.short_description}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -46,7 +54,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginTop: 10,
   },
-  platform: {
+  genre: {
     color: "#fff",
     fontSize: 12,
     marginTop: 5,
