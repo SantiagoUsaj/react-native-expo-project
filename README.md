@@ -4,4 +4,5 @@ This repository contains a react native and expo application following midulive 
 
 ## Resources
 
-- [1° Course Video](https://www.youtube.com/watch?v=U23lNFm_J70&t=2206s)
+- [1° Course Video](https://www.youtube.com/watch?v=U23lNFm_J70)
+- [2° Course Video](https://www.youtube.com/watch?v=ZDoiMLqWz2E)

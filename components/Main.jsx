@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ActivityIndicator, View, FlatList } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getLatestGames } from "../lib/metacritic";
-import { GameCard } from "./GameCard";
+import { AnimatedGameCard } from "./GameCard";
+import { Logo } from "./Logo";
 
 export function Main() {
   const [games, setGames] = useState([]);
@@ -16,11 +17,20 @@ export function Main() {
 
   return (
     <View style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
-      <ScrollView>
-        {games.map((game) => (
-          <GameCard key={game.id} game={game} />
-        ))}
-      </ScrollView>
+      <View style={{ marginBottom: 20, alignItems: "center" }}>
+        <Logo />
+      </View>
+      {games.length === 0 ? (
+        <ActivityIndicator size="large" />
+      ) : (
+        <FlatList
+          data={games}
+          keyExtractor={(game) => game.id}
+          renderItem={({ item, index }) => (
+            <AnimatedGameCard game={item} index={index} />
+          )}
+        />
+      )}
     </View>
   );
 }
