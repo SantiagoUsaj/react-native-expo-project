@@ -3,7 +3,7 @@ import { Animated, Image, StyleSheet, Text, View } from "react-native";
 
 export function GameCard({ game }) {
   return (
-    <View key={game.id} style={styles.card}>
+    <View key={game.id} className="bg-indigo-700">
       <Image source={{ uri: game.thumbnail }} style={styles.image} />
       <Text style={styles.title}>{game.title}</Text>
       <Text style={styles.platform}>{game.platform}</Text>
