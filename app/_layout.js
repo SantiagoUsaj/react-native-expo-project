@@ -1,15 +1,15 @@
+import { Slot } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { Main } from "./components/Main";
-import "./global.css";
+import "../global.css";
 
-export default function App() {
+export default function Layout() {
   return (
     <SafeAreaProvider>
       <View style={styles.container}>
         <StatusBar style="light" />
-        <Main />
+        <Slot />
       </View>
     </SafeAreaProvider>
   );
