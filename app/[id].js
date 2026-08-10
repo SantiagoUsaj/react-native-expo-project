@@ -18,8 +18,8 @@ export default function Details() {
     <Screen>
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: "#ff0000" },
-          headerTintColor: "black",
+          headerStyle: { backgroundColor: "black" },
+          headerTintColor: "white",
           headerLeft: () => {},
           headerTitle: `${gameInfo ? gameInfo.title : "Loading..."}`,
           headerRight: () => {},
