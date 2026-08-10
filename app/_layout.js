@@ -1,26 +1,29 @@
-import { Slot } from "expo-router";
+import { Link, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, View } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Pressable, View } from "react-native";
+import { CircleInfoIcon } from "../components/Icons";
+import { Logo } from "../components/Logo";
 import "../global.css";
 
 export default function Layout() {
   return (
-    <SafeAreaProvider>
-      <View style={styles.container}>
-        <StatusBar style="light" />
-        <Slot />
-      </View>
-    </SafeAreaProvider>
+    <View className="flex-1 bg-black">
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: "black" },
+          headerTintColor: "white",
+          headerTitle: "",
+          headerLeft: () => <Logo />,
+          headerRight: () => (
+            <Link asChild href="/about">
+              <Pressable>
+                <CircleInfoIcon />
+              </Pressable>
+            </Link>
+          ),
+        }}
+      />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#000",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 12,
-  },
-});

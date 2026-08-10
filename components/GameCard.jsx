@@ -1,22 +1,39 @@
+import { Link } from "expo-router";
+import { cssInterop } from "nativewind";
 import { useEffect, useRef } from "react";
-import { Animated, Image, StyleSheet, Text, View } from "react-native";
+import {
+  Animated,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { Genre } from "./Genre";
+
+const StyledPressable = cssInterop(Pressable, {
+  className: "style",
+});
 
 export function GameCard({ game }) {
   return (
-    <View
-      key={game.id}
-      className="flex-row bg-gray-500/50 p-4 rounded-xl gap-4 mb-10"
-    >
-      <Image source={{ uri: game.thumbnail }} style={styles.image} />
-      <View className="max-w-[200px]">
-        <Text style={styles.title}>{game.title}</Text>
-        <Genre genre={game.genre} />
-        <Text className="text-sm text-justify" style={styles.description}>
-          {game.short_description}
-        </Text>
-      </View>
-    </View>
+    <Link href={`/${game.id}`} asChild>
+      <StyledPressable className="active:opacity-70 border border-black active:border-white/50 bg-gray-500/10 rounded-xl ">
+        <View
+          key={game.id}
+          className="flex-row bg-gray-500/50 p-4 rounded-xl gap-4"
+        >
+          <Image source={{ uri: game.thumbnail }} style={styles.image} />
+          <View className="flex-shrink">
+            <Text style={styles.title}>{game.title}</Text>
+            <Genre genre={game.genre} />
+            <Text className="text-sm " style={styles.description}>
+              {game.short_description}
+            </Text>
+          </View>
+        </View>
+      </StyledPressable>
+    </Link>
   );
 }
 
@@ -47,6 +64,7 @@ const styles = StyleSheet.create({
     width: 107,
     height: 147,
     borderRadius: 10,
+    objectFit: "contain",
   },
   title: {
     color: "#fff",

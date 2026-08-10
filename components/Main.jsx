@@ -1,15 +1,11 @@
-import { Link } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ActivityIndicator, FlatList } from "react-native";
 import { getLatestGames } from "../lib/metacritic";
 import { AnimatedGameCard } from "./GameCard";
-import { CircleInfoIcon } from "./Icons";
-import { Logo } from "./Logo";
+import Screen from "./Screen";
 
 export function Main() {
   const [games, setGames] = useState([]);
-  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     getLatestGames().then((games) => {
@@ -18,15 +14,7 @@ export function Main() {
   }, []);
 
   return (
-    <View style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
-      <View style={{ marginBottom: 20, alignItems: "center" }}>
-        <Logo />
-      </View>
-      <Link asChild href="/about">
-        <Pressable>
-          <CircleInfoIcon />
-        </Pressable>
-      </Link>
+    <Screen>
       {games.length === 0 ? (
         <ActivityIndicator size="large" />
       ) : (
@@ -36,8 +24,9 @@ export function Main() {
           renderItem={({ item, index }) => (
             <AnimatedGameCard game={item} index={index} />
           )}
+          contentContainerStyle={{ gap: 16 }}
         />
       )}
-    </View>
+    </Screen>
   );
 }
